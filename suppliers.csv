@@ -1,0 +1,6 @@
+supplier,service,data_sensitivity,access_level,business_impact,critical_function,business_owner,status,account_data
+Nimbus Hosting,IaaS hosting of the payment platform,3,3,3,Yes,CTO,Assessed September 2026,Yes
+Clarivo HR,HR and payroll SaaS,3,2,2,No,HR Director,This assessment,No
+Sendora,Transactional email to customers,2,1,2,No,Product Manager,Questionnaire sent,No
+Brightdesk,Customer support ticketing,2,1,1,No,Head of Support,Not started,No
+Pixelcraft Studio,Marketing design agency,0,0,1,No,Marketing Manager,Contract clauses only,No
