@@ -1,0 +1,32 @@
+id,domain,question,iso27001_ref,regulation_ref,weight,evidence_expected
+GOV-01,Governance,Do you hold an ISO/IEC 27001 certification whose scope covers the service you provide to us?,A.5.19; cl. 4.3,DORA Art. 28(4),3,Certificate and scope statement
+GOV-02,Governance,Do you have an approved information security policy reviewed at least yearly?,A.5.1,NIS2 Art. 21(2)(a),1,Policy with approval date
+GOV-03,Governance,Is a named person accountable for information security?,A.5.2,,1,Org chart or named contact
+GOV-04,Governance,Do you have an independent assurance report (SOC 2 Type II or ISAE 3402) for the service?,A.5.22,DORA Art. 28(4),2,Report less than 12 months old
+HR-01,People,Are background checks done for staff with access to customer data (as local law allows)?,A.6.1,,2,HR procedure
+HR-02,People,Do all staff complete security awareness training at least yearly?,A.6.3,NIS2 Art. 21(2)(g),1,Training completion summary
+HR-03,People,Do staff sign confidentiality agreements?,A.6.6,GDPR Art. 28(3)(b),1,NDA template
+IAM-01,Access control,Does the service support SSO (SAML or OIDC) for our users?,A.5.16; A.8.5,,2,Product documentation and test
+IAM-02,Access control,Is MFA enforced for all your staff with administrative access to production?,A.8.5,NIS2 Art. 21(2)(j),3,Configuration extract or audit report
+IAM-03,Access control,Are privileged access rights reviewed at least every quarter?,A.5.18; A.8.2,,2,Last review record
+IAM-04,Access control,Is access removed within 24 hours when staff leave?,A.5.18,,2,Leaver procedure
+DATA-01,Data protection,Is customer data encrypted at rest and in transit (TLS 1.2 or higher)?,A.8.24,DORA Art. 9,3,Architecture document and TLS scan
+DATA-02,Data protection,Is customer data stored and processed only in the EU/EEA?,A.5.34,GDPR Chapter V; DORA Art. 30(2)(b),3,DPA annex and hosting regions
+DATA-03,Data protection,Will you sign a data processing agreement that meets GDPR Article 28?,A.5.34,GDPR Art. 28,3,Signed DPA
+DATA-04,Data protection,Do you keep an up-to-date list of subprocessors and notify customers before changes?,A.5.21,GDPR Art. 28(2); DORA Art. 30(2)(a),2,Subprocessor list
+DATA-05,Data protection,At contract end do you return our data and then delete it with written confirmation?,A.5.20; A.8.10,GDPR Art. 28(3)(g); DORA Art. 30(2)(d),2,Contract clause and deletion certificate sample
+DEV-01,Secure development,Do you follow a documented secure development process (code review and dependency scanning)?,A.8.25; A.8.28,NIS2 Art. 21(2)(e),2,SDLC document
+DEV-02,Secure development,Is the service penetration tested by an independent party at least yearly?,A.8.8,NIS2 Art. 21(2)(f),3,Executive summary of the last test
+DEV-03,Secure development,Are critical vulnerabilities fixed within 15 days?,A.8.8,NIS2 Art. 21(2)(e),2,Vulnerability policy and SLA figures
+OPS-01,Logging and monitoring,Are security events logged centrally and monitored?,A.8.15; A.8.16,,2,Logging architecture
+OPS-02,Logging and monitoring,Can we see audit logs of actions in our account (logins exports admin changes)?,A.8.15,,2,Product demo
+OPS-03,Logging and monitoring,Are logs kept for at least 12 months?,A.8.15,,1,Retention setting
+INC-01,Incident management,Will you notify us of a security incident affecting our data within 24 hours of detection?,A.5.24; A.5.20,GDPR Art. 33(2); DORA Art. 30(2)(f),3,Contract clause and incident procedure
+INC-02,Incident management,Is your incident response process tested at least yearly?,A.5.24; A.5.26,NIS2 Art. 21(2)(b),1,Exercise summary
+BCM-01,Continuity,Are backups encrypted and kept off site with a restore test at least yearly?,A.8.13,DORA Art. 12,2,Last restore test report
+BCM-02,Continuity,Do you have a disaster recovery plan tested in the last 12 months?,A.5.30,NIS2 Art. 21(2)(c),2,DR test report
+BCM-03,Continuity,Are RTO and RPO defined and compatible with our needs (RTO 24 h and RPO 4 h)?,A.5.30,DORA Art. 11,1,SLA document
+SUP-01,Supply chain,Do you assess the security of your own critical suppliers (hosting and subprocessors)?,A.5.21,NIS2 Art. 21(2)(d),2,Supplier assessment procedure
+CON-01,Contract and exit,Do you accept a right to audit (directly or through independent reports)?,A.5.20,DORA Art. 30(3)(e),2,Contract clause
+CON-02,Contract and exit,Do you offer a documented exit plan with data export in a standard format?,A.5.20,DORA Art. 28(8); Art. 30(3)(f),2,Exit plan and export demo
+CON-03,Contract and exit,Are service levels (availability and support response) defined in the contract?,A.5.20,DORA Art. 30(2)(e),1,SLA annex
