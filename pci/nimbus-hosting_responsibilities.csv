@@ -1,0 +1,13 @@
+requirement,title,provider,velmora,notes
+1,Install and maintain network security controls,Shared,Shared,Nimbus secures the physical network and hypervisor isolation; Velmora configures its security groups and firewall rules
+2,Apply secure configurations to all system components,Shared,Shared,Nimbus hardens the host layer; Velmora hardens its virtual machines and containers
+3,Protect stored account data,None,Owner,Velmora encrypts card data and manages its keys
+4,Protect cardholder data with strong cryptography during transmission over open public networks,None,Owner,Velmora's TLS configuration
+5,Protect all systems and networks from malicious software,Owner (host layer),Owner (guest systems),Each side for the systems it runs
+6,Develop and maintain secure systems and software,Owner (platform),Owner (payment application),Patching of the platform by Nimbus; secure development by Velmora
+7,Restrict access to system components and cardholder data by business need to know,Shared,Shared,Nimbus staff access to the platform; Velmora access to its accounts and data
+8,Identify users and authenticate access to system components,Shared,Shared,Nimbus console accounts need MFA set by Velmora
+9,Restrict physical access to cardholder data,Owner,None,Data centre security
+10,Log and monitor all access to system components and cardholder data,Shared,Shared,Nimbus platform logs; Velmora application and system logs
+11,Test security of systems and networks regularly,Shared,Shared,Nimbus tests its platform; Velmora runs scans and penetration tests on its environment
+12,Support information security with organizational policies and programs,Shared,Shared,Each side for its own organisation; Velmora manages its service providers (12.8)
