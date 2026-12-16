@@ -1,0 +1,32 @@
+id,answer,evidence_status,evidence_reviewed,assessor_comment,required_action
+GOV-01,Partial,Verified,ISO 27001 certificate (valid to 2028) and scope statement,The certificate is valid but its scope covers the core HR platform only. The payroll module Velmora would use is outside the scope.,Extend the certification scope to the payroll module at the next surveillance audit or cover it with an independent assurance report.
+GOV-02,Yes,Verified,Information security policy v4 approved March 2026,Approved and reviewed every year.,
+GOV-03,Yes,Verified,Security contact sheet naming the CISO,,
+GOV-04,Partial,Declared,Answer in questionnaire,No SOC 2 or ISAE 3402 report yet. A SOC 2 Type I is announced for Q3 2027.,Share the SOC 2 Type I report when issued and plan a Type II.
+HR-01,Partial,Declared,Answer in questionnaire,Background checks are done for administrators only. Payroll support staff who can see employee data are not checked.,Extend background checks to all staff with access to customer payroll data.
+HR-02,Yes,Declared,Answer in questionnaire,Yearly training is claimed but no completion rate was shared.,Share the yearly completion rate.
+HR-03,Yes,Verified,NDA template,,
+IAM-01,Partial,Verified,Product documentation,SAML SSO is available on the Enterprise plan only. Velmora's quote is for the Business plan.,Include SSO in the contract (Enterprise plan or SSO add-on).
+IAM-02,Yes,Verified,Identity provider policy shown during the review session,MFA is enforced for all production administrators.,
+IAM-03,Yes,Declared,Answer in questionnaire,Quarterly reviews are claimed but no record was shared.,Share the last quarterly review record (redacted).
+IAM-04,Yes,Verified,Leaver procedure v2,Accounts are disabled the same day through the HR workflow.,
+DATA-01,Yes,Verified,Architecture document and external TLS scan (TLS 1.2 and 1.3 only),,
+DATA-02,Yes,Verified,DPA annex listing Frankfurt and Paris hosting regions,,
+DATA-03,Yes,Verified,DPA template reviewed with Velmora legal,The DPA covers the Article 28 requirements.,
+DATA-04,Yes,Verified,Public subprocessor list with 30-day notice of changes,,
+DATA-05,Partial,Verified,Contract template clause 14,Data export is offered but deletion is not confirmed in writing and backups are kept 180 days after termination.,Add a written deletion certificate and a maximum backup retention period to the contract.
+DEV-01,Yes,Declared,SDLC summary in questionnaire,Code review and dependency scanning are described but no results were shared.,Share a summary of the scanning process and its latest results at the next review.
+DEV-02,Yes,Verified,Executive summary of the September 2026 penetration test by an external firm,No critical or high findings. Two medium findings still open.,
+DEV-03,Partial,Verified,Vulnerability management policy v3,The policy allows 30 days for critical vulnerabilities. Velmora expects 15 days.,Agree a 15-day fix time for critical vulnerabilities in the contract.
+OPS-01,Yes,Verified,Logging architecture diagram,Security events go to a central SIEM watched by an internal team.,
+OPS-02,Yes,Verified,Product demo,Login and export and admin change events are visible to customer administrators.,
+OPS-03,Partial,Verified,Product documentation,Customer-visible logs are kept for 90 days.,Export the logs monthly to Velmora's SIEM or ask for 12-month retention.
+INC-01,Partial,Verified,Contract template clause 11,The contract commits to notification within 72 hours. Velmora needs 24 hours to meet its own reporting duties.,Change the contract to notification within 24 hours of detection.
+INC-02,Yes,Declared,Answer in questionnaire,A tabletop exercise in 2026 is claimed.,Share the exercise summary.
+BCM-01,Yes,Verified,Restore test report June 2026,,
+BCM-02,No,None,,A DR plan exists but has not been tested since 2024.,Commit in the contract to a DR test within 90 days of signature and share the results.
+BCM-03,Yes,Verified,SLA document (RTO 8 h and RPO 1 h),Compatible with Velmora's needs.,
+SUP-01,Yes,Declared,Answer in questionnaire,The hosting provider is reviewed through its ISO 27001 certificate. The method for other subprocessors is not described.,Describe how other subprocessors are assessed.
+CON-01,Partial,Verified,Contract template clause 16,No on-site audits. Certificates and penetration test summaries are offered instead.,Negotiate a right to audit after a major incident or when a regulator requires it.
+CON-02,Yes,Verified,Export demo (CSV and API) and exit section of the contract,,
+CON-03,Yes,Verified,SLA annex (99.9% availability),,
