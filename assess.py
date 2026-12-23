@@ -222,43 +222,50 @@ def write_markdown(name, tier_no, rows, overall, verdict, path):
 def write_html(name, tier_no, rows, overall, verdict, path):
     e = html.escape
     dec, why = verdict
-    colour = {"Approved": "#1b7f3b", "Approved with conditions": "#b26a00", "Not approved": "#b3261e"}[dec]
-    sev_col = {"High": "#b3261e", "Medium": "#b26a00", "Low": "#5f6368"}
     bars = "".join(
-        f"<tr><td>{e(d)}</td><td><div class='bar'><span style='width:{p:.0f}%'></span></div></td>"
-        f"<td>{p:.0f}%</td><td>{n}</td></tr>"
+        f"<tr><td>{e(d)}</td><td><div class='bar'><i style='width:{p:.0f}%'></i></div></td>"
+        f"<td class='num'>{p:.0f}%</td><td class='num'>{n}</td></tr>\n"
         for d, p, n in domains(rows)
     )
     items = "".join(
-        f"<tr><td>{e(r['id'])}</td><td style='color:{sev_col[r['severity']]};font-weight:600'>{r['severity']}</td>"
-        f"<td>{e(r['assessor_comment'])}</td><td>{e(r['required_action'])}</td><td>{DEADLINE[r['severity']]}</td></tr>"
+        f"<tr><td class='ref'>{e(r['id'])}</td><td class='{r['severity']}'>{r['severity']}</td>"
+        f"<td>{e(r['assessor_comment'])}</td><td>{e(r['required_action'])}</td><td>{DEADLINE[r['severity']]}</td></tr>\n"
         for r in findings(rows)
     )
+    high = sum(1 for r in rows if r["severity"] == "High")
+    declared = sum(1 for r in rows if r["evidence_status"] == "Declared")
     doc = f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Third-party assessment: {e(name)}</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Third-party assessment: {e(name)}</title>
 <style>
-body{{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:1000px;margin:32px auto;padding:0 16px;color:#202124}}
-h1{{font-size:24px;margin-bottom:4px}} .note{{color:#5f6368;font-size:13px}}
-.kpis{{display:flex;gap:12px;margin:20px 0}} .kpi{{flex:1;border:1px solid #dadce0;border-radius:8px;padding:12px}}
-.kpi b{{display:block;font-size:22px}} table{{width:100%;border-collapse:collapse;margin:12px 0 28px;font-size:14px}}
-td,th{{border-bottom:1px solid #e8eaed;padding:8px;text-align:left;vertical-align:top}}
-.bar{{background:#e8eaed;border-radius:4px;height:10px;width:100%}} .bar span{{display:block;height:10px;border-radius:4px;background:#1a73e8}}
-.decision{{border-left:6px solid {colour};padding:10px 14px;background:#f8f9fa}}
-</style></head><body>
+:root{{color-scheme:light;--text:#16201d;--second:#4a5652;--muted:#63706b;--line:#dfe3e0;--accent:#0f766e;--high:#b3261e;--medium:#8a5300}}
+*{{box-sizing:border-box}}body{{margin:0;background:#f6f7f4;color:var(--text);font:15px/22px system-ui,"Segoe UI",Roboto,sans-serif}}
+main{{max-width:1040px;margin:0 auto;padding:56px 32px 80px}}h1,h2,p{{margin:0}}h1{{font-size:32px;line-height:38px;font-weight:600;letter-spacing:-.01em}}
+h2{{font-size:20px;line-height:28px;font-weight:600;margin:56px 0 4px}}.note{{color:var(--muted);font-size:14px}}
+.sum{{display:grid;grid-template-columns:auto 1fr;gap:8px 40px;align-items:center;margin-top:32px;padding:24px 0;border:solid var(--line);border-width:1px 0}}
+.big{{font-size:48px;line-height:52px;font-weight:600;font-variant-numeric:tabular-nums}}.big small{{font-size:20px;color:var(--muted);font-weight:400}}
+.sum b{{font-weight:600}}.sum p{{color:var(--second);max-width:60ch}}.facts{{color:var(--muted);margin-top:16px}}
+table{{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums}}
+th{{font-weight:400;font-size:14px;color:var(--muted)}}td,th{{border-bottom:1px solid var(--line);padding:10px 24px 10px 0;text-align:left;vertical-align:top}}td:last-child,th:last-child{{padding-right:0}}
+.num{{white-space:nowrap;text-align:right}}.ref{{font:13px/22px ui-monospace,"Cascadia Code",Consolas,monospace;color:var(--second)}}
+.bar{{position:relative;height:8px;margin-top:7px;min-width:140px;background:#e4e8e5;border-radius:4px}}.bar i{{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:4px}}
+.bar u{{position:absolute;top:-4px;width:2px;height:16px;background:var(--text)}}
+.High{{color:var(--high);font-weight:600}}.Medium{{color:var(--medium);font-weight:600}}.Low{{color:var(--second)}}
+@media(max-width:640px){{main{{padding:32px 16px}}h1{{font-size:26px;line-height:32px}}.sum{{grid-template-columns:1fr}}.scroll{{overflow-x:auto}}.scroll table{{min-width:640px}}.bar{{min-width:88px}}td,th{{padding-right:16px}}}}
+@media print{{body{{background:#fff}}main{{padding:0;max-width:none}}tr{{break-inside:avoid}}.bar,.bar i,.bar u{{print-color-adjust:exact}}}}
+</style></head><body><main>
 <h1>Third-party security assessment: {e(name)}</h1>
-<p class="note">Fictional companies and data, created for portfolio purposes only. Client: Velmora Payments.</p>
-<div class="kpis">
-<div class="kpi">Tier<b>{tier_no}</b></div>
-<div class="kpi">Weighted score<b>{overall:.0f}%</b></div>
-<div class="kpi">High findings<b>{sum(1 for r in rows if r['severity'] == 'High')}</b></div>
-<div class="kpi">Declared only<b>{sum(1 for r in rows if r['evidence_status'] == 'Declared')}</b></div>
-</div>
-<div class="decision"><b style="color:{colour}">{e(dec)}</b><br>{e(why)}</div>
+<p class="note">Client: Velmora Payments. Companies and data are fictional, created for a portfolio.</p>
+<div class="sum"><div class="big">{overall:.0f}%</div>
+<p><b>{e(dec)}</b><br>{e(why)}</p></div>
+<p class="facts">Tier {tier_no} supplier, {high} high findings, {declared} answers declared without evidence</p>
 <h2>Score by domain</h2>
-<table><tr><th>Domain</th><th style="width:40%"></th><th>Score</th><th>Findings</th></tr>{bars}</table>
+<table><tr><th>Domain</th><th style="width:45%"></th><th class="num">Score</th><th class="num">Findings</th></tr>
+{bars}</table>
 <h2>Action plan</h2>
-<table><tr><th>#</th><th>Severity</th><th>Finding</th><th>Required action</th><th>Deadline</th></tr>{items}</table>
-</body></html>
+<div class="scroll"><table><tr><th>#</th><th>Severity</th><th>Finding</th><th>Required action</th><th>Deadline</th></tr>
+{items}</table></div>
+</main></body></html>
 """
     path.write_text(doc, encoding="utf-8")
 
