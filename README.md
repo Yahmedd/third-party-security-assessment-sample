@@ -1,5 +1,7 @@
 # Third-party security assessment: sample (fictional companies)
 
+[![Tests](https://github.com/Yahmedd/third-party-security-assessment-sample/actions/workflows/tests.yml/badge.svg)](https://github.com/Yahmedd/third-party-security-assessment-sample/actions/workflows/tests.yml)
+
 A complete example of third-party risk management (TPRM): tiering the supplier inventory, a security questionnaire with evidence review, an ISO 27005 risk register, a PCI DSS service provider check and the findings report with its action plan. It is the work a GRC consultant does before a company signs with a new provider, and again at each review.
 
 Velmora Payments, Clarivo HR and the other suppliers are fictional. All answers, evidence and findings are invented for this portfolio and do not describe any real organisation.
