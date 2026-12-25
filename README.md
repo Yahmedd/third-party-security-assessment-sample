@@ -53,6 +53,10 @@ The risk register turns the findings into 7 risks: 4 high and 3 medium before tr
 
 5 checks met, 2 partial and 1 not met. Nimbus's AOC is valid but does not cover the managed database where Velmora keeps transaction data. Velmora must also plan the yearly AOC review and map its own share of the responsibility matrix.
 
+## Next step: the DORA register
+
+Once suppliers are assessed, DORA asks Velmora to keep a register of its ICT contracts. [dora-register-of-information](https://github.com/Yahmedd/dora-register-of-information) fills the official templates for the same company. It shows that all 4 critical functions depend on Nimbus Hosting once subcontractors are included.
+
 ## Sources
 
 The questions and their references come from these texts.
@@ -97,7 +101,7 @@ Client requirements used as the yardstick for Clarivo:
 - Companies, answers and evidence are invented. The thresholds (60% and 80%, the severity bands, the 60% for declared answers) are starting values that a real client would set from its risk appetite.
 - 31 questions fit a mid-size SaaS supplier. A cloud host or a payment processor would need a longer questionnaire and, under DORA, an exit plan tested in practice.
 - The PCI DSS part covers the customer's duties toward a service provider. It is not a full PCI DSS assessment of Velmora.
-- The assessment is a point-in-time review. It does not cover continuous monitoring (security ratings, breach news), the supplier's financial health or concentration risk across suppliers (DORA Article 29).
+- The assessment is a point-in-time review. It does not cover continuous monitoring (security ratings, breach news) or the supplier's financial health. Concentration risk across suppliers (DORA Article 29) is covered in the DORA register above.
 
 ## Run it
 
